@@ -41,6 +41,7 @@ RSpec.describe "Categories", type: :system, js: true do
     it 'カテゴリーを登録できること' do
       form_data.each { |k,v| page.fill_in("category_#{k}", with: v) }
       page.all(:xpath, '//input[@type="submit"]')[0].click
+      expect(page).to have_current_path("/categories")
       expect(Category.count).to eq(initial_record + 1)
     end
   end
@@ -52,6 +53,7 @@ RSpec.describe "Categories", type: :system, js: true do
     it '認定機関情報を登録できること' do
       form_data.each { |k,v| page.fill_in("category_#{k}", with: v) }
       page.all(:xpath, '//input[@type="submit"]')[0].click
+      expect(page).to have_current_path("/categories")
       expect(Category.count).to eq(initial_record)
       target.reload
       expect(target.name_ja).to eq(form_data[:name_ja])

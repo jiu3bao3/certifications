@@ -47,6 +47,7 @@ RSpec.describe "Qualifications", type: :system, js: true do
       page.select('公的資格', from: '区分')
       page.select(category.name_ja, from: 'Category')
       page.all(:xpath, '//input[@type="submit"]')[0].click
+      expect(page.current_path).to match("/qualifications/.*")
       expect(Qualification.count).to eq(initial_record + 1)
     end
 

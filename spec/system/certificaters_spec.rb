@@ -41,7 +41,7 @@ RSpec.describe "Certificaters", type: :system, js: true do
     it '資格情報を登録できること' do
       form_data.each { |k,v| page.fill_in("certificater_#{k}", with: v) }
       page.all(:xpath, '//input[@type="submit"]')[0].click
-      sleep(0.5)
+      expect(page).to have_current_path("/certificaters")
       expect(Certificater.count).to eq(initial_record + 1)
     end
   end
@@ -53,8 +53,8 @@ RSpec.describe "Certificaters", type: :system, js: true do
     it '認定機関情報を登録できること' do
       form_data.each { |k,v| page.fill_in("certificater_#{k}", with: v) }
       page.all(:xpath, '//input[@type="submit"]')[0].click
+      expect(page).to have_current_path("/certificaters")
       expect(Certificater.count).to eq(initial_record)
-      sleep(0.5)
       target.reload
       expect(target.name_ja).to eq(form_data[:name_ja])
       expect(target.name_en).to eq(form_data[:name_en])
