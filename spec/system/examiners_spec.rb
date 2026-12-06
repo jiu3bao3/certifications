@@ -55,6 +55,7 @@ RSpec.describe "Examiners", type: :system, js: true do
     it '正常に登録できること' do
       form_data.each { |k,v| page.fill_in(k, with: v) }
       page.all(:xpath, '//input[@type="submit"]')[0].click
+      sleep(0.5)
       expect(page.current_path).to eq("/examiners")
       expect(Examiner.count).to eq(initial_record + 1)
       expect(Examiner.last.as_json).to include(form_data.map { |k,v| [k.to_s.gsub(/examiner_/, ''), v] }.to_h)
